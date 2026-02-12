@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ff4d6d">
+<title>Un Viaje Que Ya Estaba Escrito</title>
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+  transition:background 2s ease;
+  background:linear-gradient(to top,#87ceeb,#ccefff);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  height:100dvh;
+}
+
+/* PANTALLA INICIAL */
+#inicio{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(to top,#ff758c,#ff7eb3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  color:white;
+  z-index:10;
+  text-align:center;
+  cursor:pointer;
+}
+#inicio h1{animation:latido 1.5s infinite;}
+@keyframes latido{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+
+/* ESCENA */
+#escena{
+  position:relative;
+  width:100%;
+  max-width:500px;
+  height:45vh;
+  overflow:hidden;
+}
+
+/* MONTAÑAS */
+.montanas{
+  position:absolute;
+  bottom:140px;
+  width:200%;
+  height:120px;
+  background:repeating-linear-gradient(
+    90deg,
+    #4CAF50 0px,
+    #4CAF50 200px,
+    #3e8e41 200px,
+    #3e8e41 400px
+  );
+  animation:moverLento 20s linear infinite;
+}
+
+@keyframes moverLento{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+/* CARRETERA */
+#carretera{
+  position:absolute;
+  bottom:0;
+  width:200%;
+  height:130px;
+  background:#2b2b2b;
+  animation:moverRapido 6s linear infinite;
+}
+#lineas{
+  position:absolute;
+  top:60px;
+  width:200%;
+  height:10px;
+  background:repeating-linear-gradient(
+    90deg,
+    yellow 0px,
+    yellow 60px,
+    transparent 60px,
+    transparent 120px
+  );
+  animation:moverRapido 3s linear infinite;
+}
+@keyframes moverRapido{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+/* BUS */
+#bus{
+  position:absolute;
+  bottom:60px;
+  left:50%;
+  transform:translateX(-50%);
+  width:260px;
+  height:85px;
+  background:linear-gradient(to bottom,#e60000,#b30000);
+  border-radius:20px;
+  box-shadow:0 15px 30px rgba(0,0,0,.4);
+}
+
+#ventanas{
+  display:flex;
+  justify-content:space-around;
+  margin-top:15px;
+}
+.ventana{
+  width:40px;
+  height:30px;
+  background:white;
+  border-radius:6px;
+}
+
+.rueda{
+  position:absolute;
+  bottom:-15px;
+  width:35px;
+  height:35px;
+  background:#111;
+  border-radius:50%;
+  animation:girar 1s linear infinite;
+}
+.rueda1{left:30px;}
+.rueda2{right:30px;}
+@keyframes girar{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+
+/* TEXTO */
+#historia{
+  width:90%;
+  max-width:500px;
+  min-height:140px;
+  padding:18px;
+  text-align:center;
+  font-size:15px;
+  line-height:1.6;
+  color:white;
+  background:rgba(0,0,0,0.35);
+  backdrop-filter:blur(6px);
+  border-radius:18px;
+  transition:opacity .4s ease;
+}
+
+/* CONTADOR */
+#contadorBox{
+  display:none;
+  text-align:center;
+  margin-top:10px;
+}
+#btnFecha{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#ff4d6d;
+  font-weight:bold;
+  cursor:pointer;
+}
+#contador{
+  margin-top:10px;
+  font-size:14px;
+  color:white;
+  display:none;
+}
+
+/* BOTONES */
+.botones{
+  width:90%;
+  max-width:500px;
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+  gap:10px;
+}
+button{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+}
+button:disabled{opacity:.4;}
+
+/* CORAZONES */
+.corazon{
+  position:fixed;
+  font-size:20px;
+  animation:flotar 3s linear forwards;
+}
+@keyframes flotar{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-200px);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div id="inicio" onclick="comenzar()">
+  <h1>💖 Toca para comenzar el viaje 💖</h1>
+  <p>Un momento que ya estaba escrito…</p>
+</div>
+
+<div id="escena">
+  <div class="montanas"></div>
+  <div id="carretera"><div id="lineas"></div></div>
+
+  <div id="bus">
+    <div id="ventanas">
+      <div class="ventana"></div>
+      <div class="ventana"></div>
+      <div class="ventana"></div>
+      <div class="ventana"></div>
+    </div>
+    <div class="rueda rueda1"></div>
+    <div class="rueda rueda2"></div>
+  </div>
+</div>
+
+<div id="historia">
+  <div id="texto"></div>
+
+  <div id="contadorBox">
+    <button id="btnFecha">Desde el 15/10/2025</button>
+    <div id="contador"></div>
+  </div>
+</div>
+
+<div class="botones">
+  <button id="anterior">⬅️ Anterior</button>
+  <button id="siguiente">Siguiente ➡️</button>
+</div>
+
+<script>
+
+const partes = [
+`Hay momentos que parecen pequeños,
+pero cargan algo más grande que nosotros.`,
+
+`Como ese día en que subí a ese autobús,
+sabiendo que apenas era la cuarta vez que lo hacía en mi vida`,
+
+`sin imaginar que el destino ya había elegido mi asiento,
+incluso antes de que yo lo supiera.`,
+
+`Tú estabas ahí.
+Y sin decir mucho, levantaste tu maleta
+para que pudiera sentarme a tu lado.`,
+
+`Fue un gesto simple, casi invisible…
+pero en ese instante el mundo se acomodó distinto.`,
+
+`No fue solo cortesía;
+fue como si algo hubiera decidido
+que nuestros caminos debían tocarse,
+aunque fuera por un momento.`,
+
+`Dicen que las casualidades no existen,
+que las coincidencias son solo el disfraz del destino.`,
+
+`Dos desconocidos compartiendo un asiento,
+un silencio cómodo,
+una conexión que no necesitó promesas ni planes.`,
+
+`Tal vez fue momentáneo,
+  tal vez breve,
+  pero fue real.`,
+
+`Porque hay encuentros que llegan para quedarse,
+y para recordarnos
+que incluso en un trayecto corto,
+el corazón puede reconocer
+lo que ya estaba escrito desde antes.`,
+
+`Y desde entonces, comprendí
+que el destino no empuja ni obliga;`,
+
+`simplemente espera,
+en un silencio lleno de sentido`,
+
+`hasta crear el momento exacto
+en que dos almas coinciden sin saberlo`,
+
+`y el corazón, por fin,
+recuerda lo que siempre fue suyo.`,
+
+`❤️Destino final: Nosotros Por Siempre❤️`
+];
+
+let paso=0;
+const historia=document.getElementById("texto");
+const btnAnterior=document.getElementById("anterior");
+const btnSiguiente=document.getElementById("siguiente");
+const contadorBox=document.getElementById("contadorBox");
+const btnFecha=document.getElementById("btnFecha");
+const contador=document.getElementById("contador");
+
+let intervalo;
+const fechaInicio=new Date("2025-10-15T00:00:00");
+
+function comenzar(){
+  document.getElementById("inicio").style.display="none";
+  mostrar();
+}
+
+function explosionCorazones(){
+  for(let i=0;i<30;i++){
+    const c=document.createElement("div");
+    c.className="corazon";
+    c.innerHTML="💖";
+    c.style.left=Math.random()*100+"%";
+    c.style.bottom="0px";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+function actualizarContador(){
+  const ahora=new Date();
+  const diferencia=ahora-fechaInicio;
+
+  if(diferencia<0){
+    contador.innerHTML="El viaje comienza pronto 💖";
+    return;
+  }
+
+  const dias=Math.floor(diferencia/(1000*60*60*24));
+  const horas=Math.floor((diferencia/(1000*60*60))%24);
+  const minutos=Math.floor((diferencia/(1000*60))%60);
+  const segundos=Math.floor((diferencia/1000)%60);
+
+  contador.innerHTML=`${dias} días 💕 ${horas}h ${minutos}m ${segundos}s`;
+}
+
+btnFecha.onclick=()=>{
+  if(contador.style.display==="block"){
+    contador.style.display="none";
+    clearInterval(intervalo);
+  }else{
+    contador.style.display="block";
+    actualizarContador();
+    clearInterval(intervalo);
+    intervalo=setInterval(actualizarContador,1000);
+  }
+};
+
+
+function mostrar(){
+  historia.style.opacity=0;
+  setTimeout(()=>{
+    historia.innerText=partes[paso];
+    historia.style.opacity=1;
+  },200);
+
+ if(paso===partes.length-1){
+  explosionCorazones();
+  contadorBox.style.display="block";
+}else{
+  contadorBox.style.display="none";
+  contador.style.display="none";
+  clearInterval(intervalo);
+}
+
+  btnAnterior.disabled=paso===0;
+  btnSiguiente.disabled=paso===partes.length-1;
+}
+
+btnSiguiente.onclick=()=>{if(paso<partes.length-1){paso++;mostrar();}}
+btnAnterior.onclick=()=>{if(paso>0){paso--;mostrar();}}
+
+</script>
+</body>
+</html>
